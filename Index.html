@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOM-035 Guía I — Aceros Leal</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul:       #0a1f3c;
+    --azul-medio: #1a3a6b;
+    --azul-claro: #1e4d8c;
+    --dorado:     #c9972b;
+    --dorado-claro: #e8b84b;
+    --gris-fondo: #f2f4f7;
+    --gris-borde: #d0d7e2;
+    --blanco:     #ffffff;
+    --texto:      #1a2a3a;
+    --texto-suave:#4a5f75;
+    --verde:      #1a7a4a;
+    --rojo:       #b52a2a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--gris-fondo);
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-medio) 100%);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 4px solid var(--dorado);
+  }
+  .header-logo {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(201,151,43,0.5);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .header-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .header-logo-placeholder {
+    font-family: 'Barlow Condensed', sans-serif;
+    color: var(--dorado);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+  .header-text h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    color: var(--blanco);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .header-text p {
+    color: var(--dorado-claro);
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  /* PROGRESO */
+  .progreso-wrap {
+    background: var(--azul);
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .progreso-label {
+    color: rgba(255,255,255,0.6);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+  .progreso-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progreso-fill {
+    height: 100%;
+    background: var(--dorado);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progreso-pct {
+    color: var(--dorado-claro);
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* CONTENEDOR PRINCIPAL */
+  .main {
+    max-width: 780px;
+    margin: 36px auto;
+    padding: 0 20px 60px;
+  }
+
+  /* SECCIONES */
+  .seccion {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+  .seccion.activa { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .seccion-card {
+    background: var(--blanco);
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(10,31,60,0.08);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .seccion-header {
+    background: linear-gradient(135deg, var(--azul-medio), var(--azul-claro));
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .seccion-num {
+    width: 36px;
+    height: 36px;
+    background: var(--dorado);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--azul);
+    flex-shrink: 0;
+  }
+  .seccion-titulo {
+    color: var(--blanco);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+  }
+  .seccion-subtitulo {
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .seccion-body { padding: 24px 28px; }
+
+  .intro-texto {
+    background: #eef3fa;
+    border-left: 4px solid var(--azul-claro);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--texto-suave);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .intro-texto strong {
+    color: var(--texto);
+    font-weight: 600;
+  }
+
+  /* INSTRUCCION GENERAL */
+  .instruccion-general {
+    background: var(--blanco);
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(10,31,60,0.08);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    border-top: 4px solid var(--dorado);
+    font-size: 14px;
+    color: var(--texto-suave);
+    line-height: 1.7;
+  }
+  .instruccion-general h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    color: var(--azul);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  /* CAMPO DATO */
+  .campo-grupo {
+    margin-bottom: 20px;
+  }
+  .campo-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 8px;
+    letter-spacing: 0.2px;
+  }
+  .campo-label span {
+    color: var(--rojo);
+    margin-left: 2px;
+  }
+  .campo-input {
+    width: 100%;
+    padding: 11px 16px;
+    border: 2px solid var(--gris-borde);
+    border-radius: 8px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    color: var(--texto);
+    transition: border-color 0.2s;
+    background: var(--blanco);
+  }
+  .campo-input:focus {
+    outline: none;
+    border-color: var(--azul-claro);
+  }
+  .campo-input.error { border-color: var(--rojo); }
+
+  /* PREGUNTA */
+  .pregunta {
+    border-bottom: 1px solid var(--gris-borde);
+    padding: 16px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .pregunta:last-child { border-bottom: none; }
+
+  .pregunta-num {
+    width: 26px;
+    height: 26px;
+    background: var(--gris-fondo);
+    border: 2px solid var(--gris-borde);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--texto-suave);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .pregunta-texto {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--texto);
+  }
+  .pregunta-texto.paraguas {
+    font-weight: 600;
+    color: var(--azul-medio);
+    font-size: 15px;
+    margin-bottom: 4px;
+    flex: unset;
+    width: 100%;
+  }
+
+  .pregunta-opciones {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .opcion-btn {
+    padding: 7px 20px;
+    border-radius: 6px;
+    border: 2px solid var(--gris-borde);
+    background: var(--blanco);
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    color: var(--texto-suave);
+  }
+  .opcion-btn:hover { border-color: var(--azul-claro); color: var(--azul-claro); }
+  .opcion-btn.si.sel  { background: var(--azul-claro); border-color: var(--azul-claro); color: var(--blanco); }
+  .opcion-btn.no.sel  { background: #e8f0fe; border-color: var(--azul-claro); color: var(--azul); }
+  .opcion-btn.error-btn { border-color: var(--rojo) !important; }
+
+  /* PÁRRAFO INCISOS */
+  .incisos-wrap {
+    padding: 0 0 0 42px;
+  }
+
+  /* BOTONES NAVEGAR */
+  .nav-botones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    gap: 12px;
+  }
+  .btn-nav {
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-siguiente {
+    background: var(--azul);
+    color: var(--blanco);
+    margin-left: auto;
+  }
+  .btn-siguiente:hover { background: var(--azul-medio); }
+  .btn-anterior {
+    background: transparent;
+    color: var(--texto-suave);
+    border: 2px solid var(--gris-borde);
+  }
+  .btn-anterior:hover { border-color: var(--azul-claro); color: var(--azul-claro); }
+  .btn-enviar {
+    background: var(--dorado);
+    color: var(--azul);
+    padding: 13px 36px;
+    font-size: 15px;
+    margin-left: auto;
+  }
+  .btn-enviar:hover { background: var(--dorado-claro); }
+  .btn-enviar:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* MENSAJE FINAL */
+  .mensaje-final {
+    background: var(--blanco);
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(10,31,60,0.08);
+    padding: 48px 36px;
+    text-align: center;
+  }
+  .mensaje-icono {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+  }
+  .icono-ok   { background: #e6f4ec; }
+  .icono-alerta { background: #fef3e2; }
+  .mensaje-final h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .mensaje-final p {
+    font-size: 15px;
+    color: var(--texto-suave);
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .badge-ok    { color: var(--verde); }
+  .badge-alerta{ color: var(--dorado); }
+
+  .error-msg {
+    color: var(--rojo);
+    font-size: 12px;
+    margin-top: 8px;
+    display: none;
+  }
+  .error-msg.visible { display: block; }
+
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(10,31,60,0.3);
+    border-top-color: var(--azul);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 600px) {
+    .header { padding: 20px; flex-direction: column; text-align: center; }
+    .progreso-wrap { padding: 10px 20px; }
+    .seccion-body, .main { padding-left: 16px; padding-right: 16px; }
+    .pregunta { flex-wrap: wrap; }
+    .pregunta-opciones { width: 100%; justify-content: flex-start; margin-left: 42px; }
+    .incisos-wrap { padding-left: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">
+    <span class="header-logo-placeholder">ACEROS<br>LEAL</span>
+  </div>
+  <div class="header-text">
+    <h1>NOM-035-STPS-2018 · Guía de Referencia I</h1>
+    <p>Identificación de Trabajadores Expuestos a Acontecimientos Traumáticos Severos · Recursos Humanos</p>
+  </div>
+</div>
+
+<!-- BARRA DE PROGRESO -->
+<div class="progreso-wrap">
+  <span class="progreso-label">AVANCE</span>
+  <div class="progreso-bar"><div class="progreso-fill" id="progresoFill"></div></div>
+  <span class="progreso-pct" id="progresoPct">0%</span>
+</div>
+
+<div class="main">
+
+  <!-- ===== SECCIÓN 0: DATOS ===== -->
+  <div class="seccion activa" id="sec0">
+    <div class="instruccion-general">
+      <h2>Instrucciones</h2>
+      Este cuestionario tiene como propósito identificar si has vivido alguna situación difícil relacionada con el trabajo.
+      Es <strong>confidencial</strong> y tus respuestas serán manejadas exclusivamente por el área de Recursos Humanos.
+      Si el resultado indica que necesitas apoyo, nuestro <strong>psicólogo asignado de Aceros Leal</strong> se comunicará contigo.
+      Lee cada pregunta con calma y responde con sinceridad.
+    </div>
+    <div class="seccion-card">
+      <div class="seccion-header">
+        <div class="seccion-num">📋</div>
+        <div>
+          <div class="seccion-titulo">Datos del Trabajador</div>
+          <div class="seccion-subtitulo">Todos los campos son requeridos</div>
+        </div>
+      </div>
+      <div class="seccion-body">
+        <div class="campo-grupo">
+          <label class="campo-label" for="nombre">Nombre completo <span>*</span></label>
+          <input class="campo-input" type="text" id="nombre" placeholder="Escribe tu nombre completo">
+        </div>
+        <div class="campo-grupo">
+          <label class="campo-label" for="numEmp">Número de empleado <span>*</span></label>
+          <input class="campo-input" type="text" id="numEmp" placeholder="Ej. 001234">
+        </div>
+        <div class="error-msg" id="errorDatos">Por favor completa todos los campos antes de continuar.</div>
+        <div class="nav-botones">
+          <button class="btn-nav btn-siguiente" onclick="irSec1()">Continuar →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECCIÓN I ===== -->
+  <div class="seccion" id="sec1">
+    <div class="seccion-card">
+      <div class="seccion-header">
+        <div class="seccion-num">I</div>
+        <div>
+          <div class="seccion-titulo">Acontecimiento Traumático Severo</div>
+          <div class="seccion-subtitulo">Marque Sí o No según corresponda</div>
+        </div>
+      </div>
+      <div class="seccion-body">
+        <div class="intro-texto">
+          <strong>¿Ha presenciado o sufrido alguna vez, durante o con motivo del trabajo, un acontecimiento como los siguientes?</strong>
+        </div>
+
+        <div id="preguntasS1">
+          <!-- Incisos de la Sección I -->
+        </div>
+
+        <div class="error-msg" id="errorS1">Por favor responde todas las preguntas antes de continuar.</div>
+        <div class="nav-botones">
+          <button class="btn-nav btn-anterior" onclick="mostrar('sec0', 0)">← Anterior</button>
+          <button class="btn-nav btn-siguiente" onclick="evaluarS1()">Continuar →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECCIÓN II ===== -->
+  <div class="seccion" id="sec2">
+    <div class="seccion-card">
+      <div class="seccion-header">
+        <div class="seccion-num">II</div>
+        <div>
+          <div class="seccion-titulo">Recuerdos Persistentes sobre el Acontecimiento</div>
+          <div class="seccion-subtitulo">Durante el último mes</div>
+        </div>
+      </div>
+      <div class="seccion-body">
+        <div class="intro-texto">
+          Las siguientes preguntas son sobre cómo te has sentido en el <strong>último mes</strong> en relación con ese acontecimiento.
+        </div>
+        <div id="preguntasS2"></div>
+        <div class="error-msg" id="errorS2">Por favor responde todas las preguntas antes de continuar.</div>
+        <div class="nav-botones">
+          <button class="btn-nav btn-anterior" onclick="mostrar('sec1', 25)">← Anterior</button>
+          <button class="btn-nav btn-siguiente" onclick="evaluarS2()">Continuar →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECCIÓN III ===== -->
+  <div class="seccion" id="sec3">
+    <div class="seccion-card">
+      <div class="seccion-header">
+        <div class="seccion-num">III</div>
+        <div>
+          <div class="seccion-titulo">Esfuerzo por Evitar Circunstancias Parecidas</div>
+          <div class="seccion-subtitulo">Durante el último mes</div>
+        </div>
+      </div>
+      <div class="seccion-body">
+        <div class="intro-texto">
+          Las siguientes preguntas también son sobre el <strong>último mes</strong>.
+        </div>
+        <div id="preguntasS3"></div>
+        <div class="error-msg" id="errorS3">Por favor responde todas las preguntas antes de continuar.</div>
+        <div class="nav-botones">
+          <button class="btn-nav btn-anterior" onclick="mostrar('sec2', 50)">← Anterior</button>
+          <button class="btn-nav btn-siguiente" onclick="evaluarS3()">Continuar →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECCIÓN IV ===== -->
+  <div class="seccion" id="sec4">
+    <div class="seccion-card">
+      <div class="seccion-header">
+        <div class="seccion-num">IV</div>
+        <div>
+          <div class="seccion-titulo">Afectación</div>
+          <div class="seccion-subtitulo">Durante el último mes</div>
+        </div>
+      </div>
+      <div class="seccion-body">
+        <div class="intro-texto">
+          Las siguientes preguntas son sobre cómo te has sentido física y emocionalmente en el <strong>último mes</strong>.
+        </div>
+        <div id="preguntasS4"></div>
+        <div class="error-msg" id="errorS4">Por favor responde todas las preguntas antes de continuar.</div>
+        <div class="nav-botones">
+          <button class="btn-nav btn-anterior" onclick="mostrar('sec3', 75)">← Anterior</button>
+          <button class="btn-nav btn-enviar btn-siguiente" id="btnEnviar" onclick="enviarFormulario()">Enviar cuestionario ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CIERRE SIN VALORACIÓN ===== -->
+  <div class="seccion" id="secCierreOk">
+    <div class="mensaje-final">
+      <div class="mensaje-icono icono-ok">✅</div>
+      <h2 class="badge-ok">Sin necesidad de valoración clínica</h2>
+      <p>De acuerdo con tus respuestas, no es necesario continuar con el cuestionario.<br>
+      No se requiere valoración clínica adicional.<br><br>
+      <strong>¡Gracias por tu participación! Tu respuesta ha sido registrada.</strong></p>
+    </div>
+  </div>
+
+  <!-- ===== CIERRE CON VALORACIÓN ===== -->
+  <div class="seccion" id="secCierreAlerta">
+    <div class="mensaje-final">
+      <div class="mensaje-icono icono-alerta">🔔</div>
+      <h2 class="badge-alerta">Cuestionario completado</h2>
+      <p>Gracias por completar el cuestionario. Tus respuestas han sido registradas.<br><br>
+      El área de <strong>Recursos Humanos de Aceros Leal</strong> se comunicará contigo para orientarte con nuestro <strong>psicólogo asignado</strong>.<br><br>
+      Recuerda que buscar apoyo es un acto de fortaleza.</p>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// =============================================
+// CONFIGURACIÓN — REEMPLAZA CON TU URL DE APPS SCRIPT
+// =============================================
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8alspNa7BWlsJF9DQB2vAbes9mht_brfGow_96IPQBI-v5Ko-3ytCD25jqzQzB-j_/exec";
+
+// =============================================
+// PREGUNTAS
+// =============================================
+const S1 = [
+  "¿Accidente que tenga como consecuencia la muerte, la pérdida de un miembro o una lesión grave?",
+  "¿Asaltos?",
+  "¿Actos violentos que derivaron en lesiones graves?",
+  "¿Secuestro?",
+  "¿Amenazas?",
+  "¿Cualquier otro que ponga en riesgo su vida o salud, y/o la de otras personas?"
+];
+const S2 = [
+  "¿Ha tenido recuerdos recurrentes sobre el acontecimiento que le provocan malestares?",
+  "¿Ha tenido sueños de carácter recurrente sobre el acontecimiento, que le producen malestar?"
+];
+const S3 = [
+  "¿Se ha esforzado por evitar todo tipo de sentimientos, conversaciones o situaciones que le puedan recordar el acontecimiento?",
+  "¿Se ha esforzado por evitar todo tipo de actividades, lugares o personas que motivan recuerdos del acontecimiento?",
+  "¿Ha tenido dificultad para recordar alguna parte importante del evento?",
+  "¿Ha disminuido su interés en sus actividades cotidianas?",
+  "¿Se ha sentido usted alejado o distante de los demás?",
+  "¿Ha notado que tiene dificultad para expresar sus sentimientos?",
+  "¿Ha tenido la impresión de que su vida se va a acortar, que va a morir antes que otras personas o que tiene un futuro limitado?"
+];
+const S4 = [
+  "¿Ha tenido usted dificultades para dormir?",
+  "¿Ha estado particularmente irritable o le han dado arranques de coraje?",
+  "¿Ha tenido dificultad para concentrarse?",
+  "¿Ha estado nervioso o constantemente en alerta?",
+  "¿Se ha sobresaltado fácilmente por cualquier cosa?"
+];
+
+// Respuestas almacenadas
+const R = { s1: {}, s2: {}, s3: {}, s4: {} };
+
+// =============================================
+// RENDER PREGUNTAS
+// =============================================
+function renderPreguntas(lista, secKey, contenedorId) {
+  const el = document.getElementById(contenedorId);
+  el.innerHTML = lista.map((txt, i) => `
+    <div class="pregunta" id="preg_${secKey}_${i}">
+      <div class="pregunta-num">${i + 1}</div>
+      <div class="pregunta-texto">${txt}</div>
+      <div class="pregunta-opciones">
+        <button class="opcion-btn si" onclick="seleccionar('${secKey}',${i},'Sí', this)">Sí</button>
+        <button class="opcion-btn no" onclick="seleccionar('${secKey}',${i},'No', this)">No</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function seleccionar(sec, idx, valor, btn) {
+  R[sec][idx] = valor;
+  const pregEl = document.getElementById(`preg_${sec}_${idx}`);
+  pregEl.querySelectorAll('.opcion-btn').forEach(b => b.classList.remove('sel', 'error-btn'));
+  btn.classList.add('sel');
+}
+
+// =============================================
+// PROGRESO
+// =============================================
+function setProgreso(pct) {
+  document.getElementById('progresoFill').style.width = pct + '%';
+  document.getElementById('progresoPct').textContent = pct + '%';
+}
+
+// =============================================
+// MOSTRAR SECCIÓN
+// =============================================
+function mostrar(id, pct) {
+  document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+  document.getElementById(id).classList.add('activa');
+  setProgreso(pct);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =============================================
+// VALIDACIONES
+// =============================================
+function todasRespondidas(sec, total) {
+  for (let i = 0; i < total; i++) {
+    if (!R[sec][i]) return false;
+  }
+  return true;
+}
+
+function marcarErrores(sec, total) {
+  for (let i = 0; i < total; i++) {
+    const pregEl = document.getElementById(`preg_${sec}_${i}`);
+    if (!R[sec][i]) {
+      pregEl.querySelectorAll('.opcion-btn').forEach(b => b.classList.add('error-btn'));
+    }
+  }
+}
+
+function contarSi(sec) {
+  return Object.values(R[sec]).filter(v => v === 'Sí').length;
+}
+
+// =============================================
+// LÓGICA DE RAMIFICACIÓN — GUÍA I OFICIAL
+// =============================================
+function irSec1() {
+  const nombre = document.getElementById('nombre').value.trim();
+  const numEmp = document.getElementById('numEmp').value.trim();
+  const errEl  = document.getElementById('errorDatos');
+  if (!nombre || !numEmp) {
+    errEl.classList.add('visible');
+    return;
+  }
+  errEl.classList.remove('visible');
+  mostrar('sec1', 20);
+}
+
+function evaluarS1() {
+  if (!todasRespondidas('s1', S1.length)) {
+    marcarErrores('s1', S1.length);
+    document.getElementById('errorS1').classList.add('visible');
+    return;
+  }
+  document.getElementById('errorS1').classList.remove('visible');
+
+  // REGLA: Si TODAS son "No" → cierre sin valoración
+  if (contarSi('s1') === 0) {
+    guardarYCerrar('sin_valoracion');
+  } else {
+    // Alguna es "Sí" → Sección II
+    mostrar('sec2', 40);
+  }
+}
+
+function evaluarS2() {
+  if (!todasRespondidas('s2', S2.length)) {
+    marcarErrores('s2', S2.length);
+    document.getElementById('errorS2').classList.add('visible');
+    return;
+  }
+  document.getElementById('errorS2').classList.remove('visible');
+
+  // REGLA: Si AMBAS son "No" → cierre sin valoración
+  if (contarSi('s2') === 0) {
+    guardarYCerrar('sin_valoracion');
+  } else {
+    // Alguna es "Sí" → Sección III
+    mostrar('sec3', 60);
+  }
+}
+
+function evaluarS3() {
+  if (!todasRespondidas('s3', S3.length)) {
+    marcarErrores('s3', S3.length);
+    document.getElementById('errorS3').classList.add('visible');
+    return;
+  }
+  document.getElementById('errorS3').classList.remove('visible');
+
+  // REGLA: Si 3 o más "Sí" → Sección IV
+  // Si menos de 3 "Sí" → cierre sin valoración
+  if (contarSi('s3') >= 3) {
+    mostrar('sec4', 80);
+  } else {
+    guardarYCerrar('sin_valoracion');
+  }
+}
+
+function enviarFormulario() {
+  if (!todasRespondidas('s4', S4.length)) {
+    marcarErrores('s4', S4.length);
+    document.getElementById('errorS4').classList.add('visible');
+    return;
+  }
+  document.getElementById('errorS4').classList.remove('visible');
+  guardarYCerrar('requiere_valoracion');
+}
+
+// =============================================
+// DETERMINAR RESULTADO FINAL
+// =============================================
+function determinarResultado() {
+  // Sección II: algún Sí → valoración
+  if (contarSi('s2') >= 1) return 'requiere_valoracion';
+  // Sección III: 3 o más Sí → valoración
+  if (contarSi('s3') >= 3) return 'requiere_valoracion';
+  // Sección IV: 2 o más Sí → valoración
+  if (contarSi('s4') >= 2) return 'requiere_valoracion';
+  return 'sin_valoracion';
+}
+
+// =============================================
+// GUARDAR EN GOOGLE SHEETS Y MOSTRAR CIERRE
+// =============================================
+function guardarYCerrar(tipo) {
+  const resultado = (tipo === 'requiere_valoracion') ? determinarResultado() : 'sin_valoracion';
+  const ahora = new Date();
+  const fecha = ahora.toLocaleDateString('es-MX') + ' ' + ahora.toLocaleTimeString('es-MX');
+
+  const datos = {
+    fecha,
+    nombre:   document.getElementById('nombre').value.trim(),
+    numEmp:   document.getElementById('numEmp').value.trim(),
+    // Sección I
+    s1_1: R.s1[0] || '', s1_2: R.s1[1] || '', s1_3: R.s1[2] || '',
+    s1_4: R.s1[3] || '', s1_5: R.s1[4] || '', s1_6: R.s1[5] || '',
+    // Sección II
+    s2_1: R.s2[0] || '', s2_2: R.s2[1] || '',
+    // Sección III
+    s3_1: R.s3[0] || '', s3_2: R.s3[1] || '', s3_3: R.s3[2] || '',
+    s3_4: R.s3[3] || '', s3_5: R.s3[4] || '', s3_6: R.s3[5] || '', s3_7: R.s3[6] || '',
+    // Sección IV
+    s4_1: R.s4[0] || '', s4_2: R.s4[1] || '', s4_3: R.s4[2] || '',
+    s4_4: R.s4[3] || '', s4_5: R.s4[4] || '',
+    resultado
+  };
+
+  setProgreso(100);
+
+  // Enviar a Google Sheets vía Apps Script
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify(datos)
+  }).catch(() => {
+    // Si falla el envío, igual mostramos el cierre
+    console.warn('No se pudo conectar con el servidor de registro.');
+  });
+
+  // Mostrar pantalla de cierre
+  if (resultado === 'requiere_valoracion') {
+    mostrar('secCierreAlerta', 100);
+  } else {
+    mostrar('secCierreOk', 100);
+  }
+}
+
+// =============================================
+// INICIALIZAR
+// =============================================
+renderPreguntas(S1, 's1', 'preguntasS1');
+renderPreguntas(S2, 's2', 'preguntasS2');
+renderPreguntas(S3, 's3', 'preguntasS3');
+renderPreguntas(S4, 's4', 'preguntasS4');
+setProgreso(0);
+</script>
+</body>
+</html>
